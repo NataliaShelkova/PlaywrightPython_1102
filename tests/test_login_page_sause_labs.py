@@ -1,6 +1,6 @@
 from playwright.sync_api import Page
 from pages.LoginPage import LoginPage
-
+from pages.InventoryPage import InventoryPage
 
 def test_login_credentials(page: Page):
     login_page = LoginPage(page)
@@ -18,6 +18,6 @@ def test_login_successfull(page: Page):
     #AAA
     login_page = LoginPage(page)
     login_page.open()
-    login_page.login_standarduser()
-    #Assert
-    assert page.url == "https://www.saucedemo.com/inventory.html"
+    login_page.login_standard_user()
+    inventory_page = InventoryPage(page).get_title()
+    assert inventory_page == "Products"
