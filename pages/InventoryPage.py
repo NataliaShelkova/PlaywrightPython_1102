@@ -68,8 +68,10 @@ class InventoryPage:
             return 0
         return int(self.cart_badge.inner_text())
 
-    def get_sort_dropdown(self) -> str:
-        return self.sort_dropdown
+    def get_sort_dropdown(self) -> list[str]:
+        return self.sort_options.evaluate_all(
+            "options => options.map(option => option.value)"
+        )
 
     def get_product_count(self) -> int:
         return self.inventory_items.count()
